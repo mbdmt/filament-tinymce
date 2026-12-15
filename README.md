@@ -75,7 +75,7 @@ Defaults come from `uploads` in the config: JPEG / PNG / GIF / WebP (no SVG), 4 
 
 ### Media library (optional)
 
-If [`dp0/filament-sanchaya`](https://github.com/dp-0/filament-sanchaya) is installed, TinyMCE's image and media dialogs get a browse button that opens the Sanchaya media library. Nothing to configure.
+If [`dp0/filament-sanchaya`](https://github.com/dp-0/filament-sanchaya) (1.1.3 or later 1.x) is installed, TinyMCE's image and media dialogs get a browse button that opens the Sanchaya media library. Nothing to configure.
 
 ```php
 TinymceEditor::make('content')

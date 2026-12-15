@@ -7,7 +7,7 @@ All notable changes to this project are documented in this file.
 ### Added
 - `TinymceEditor` form field for TinyMCE 8 (loaded from jsDelivr or a self-hosted URL).
 - Image uploads through Filament file attachments (Livewire temporary uploads).
-- Optional `dp0/filament-sanchaya` media library picker in the image / media dialogs.
+- Optional `dp0/filament-sanchaya` media library picker in the image / media dialogs. Supports 1.1.3 or later 1.x versions.
 - `TinymceEntry` infolist entry rendering HTML in a sandboxed iframe; by default the HTML is cleaned for display so embedded players (YouTube / Vimeo, `entry.embed_hosts`) work while the content cannot run scripts.
 - Toolbar profiles: `minimal`, `simple`, `default`, `full` (quickbars insert toolbar off by default).
 - Base content CSS loaded inside the editor and entry: images never overflow, tables keep borders, captions styled (`defaults.base_content_css`).

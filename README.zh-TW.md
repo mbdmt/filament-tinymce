@@ -75,7 +75,7 @@ TinymceEditor::make('content')->fileAttachments(false);  // 關閉上傳
 
 ### 媒體庫（選配）
 
-有安裝 [`dp0/filament-sanchaya`](https://github.com/dp-0/filament-sanchaya) 時，TinyMCE 的圖片／媒體對話框會出現「瀏覽」按鈕，開啟 Sanchaya 媒體庫選圖，不需要額外設定。
+有安裝 [`dp0/filament-sanchaya`](https://github.com/dp-0/filament-sanchaya)（1.1.3 以上的 1.x 版）時，TinyMCE 的圖片／媒體對話框會出現「瀏覽」按鈕，開啟 Sanchaya 媒體庫選圖，不需要額外設定。
 
 ```php
 TinymceEditor::make('content')
