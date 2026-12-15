@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented in this file.
 
-## [Unreleased]
+## [0.1.0] - 2026-12-15
 
 ### Added
 - `TinymceEditor` form field for TinyMCE 8 (loaded from jsDelivr or a self-hosted URL).
