@@ -125,6 +125,22 @@ class TinymceEditorTest extends TestCase
         $this->assertSame('<p>raw</p>', $templates[1]['content']);
     }
 
+    public function test_templates_can_use_any_view_of_the_app(): void
+    {
+        $dir = sys_get_temp_dir() . '/filament-tinymce-views-' . uniqid();
+        mkdir($dir . '/tinymce-templates', 0777, true);
+        file_put_contents($dir . '/tinymce-templates/promo.blade.php', '<div class="promo">{{ 1 + 1 }}</div>');
+        app('view')->addLocation($dir);
+
+        config()->set('filament-tinymce.templates', [
+            ['title' => 'Promo', 'view' => 'tinymce-templates.promo'],
+        ]);
+
+        $templates = $this->editor(fn ($f) => $f->full())->getTinymceOptions()['customtemplate_templates'];
+
+        $this->assertSame('<div class="promo">2</div>', $templates[0]['content']);
+    }
+
     public function test_image_upload_uses_filament_file_attachments_with_safe_names(): void
     {
         $url = $this->upload(UploadedFile::fake()->image('a"><img src=x onerror=alert(1)>.jpg', 40, 40));

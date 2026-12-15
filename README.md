@@ -86,6 +86,23 @@ TinymceEditor::make('content')
 
 Use your own picker subclass with `media_library.picker` in the config.
 
+**Version requirement.** If an older Sanchaya is already installed, Composer refuses to install this package and reports a conflict with `dp0/filament-sanchaya`. Let Composer upgrade Sanchaya in the same step:
+
+```bash
+composer require mbdmt/filament-tinymce -W
+```
+
+**Security note.** Sanchaya accepts every file type unless you list them, and it stores files under the extension the uploader gave. On a disk served from your own domain (e.g. `public`), an uploaded `.html` or `.svg` file can run scripts as your site. Restrict the accepted types in `config/filament-sanchaya.php`:
+
+```php
+'file' => [
+    // ...
+    'accepted_file_types' => ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'application/pdf'],
+],
+```
+
+Sanchaya checks the file's real content against this list but does not check that the extension matches it (a PNG named `x.html` passes). For full protection, also reject files whose extension does not match their MIME type, for example in a `creating` listener on your Sanchaya file model using `Symfony\Component\Mime\MimeTypes::getDefault()->getExtensions($mimeType)`.
+
 ### Infolist entry
 
 ```php
@@ -139,16 +156,35 @@ On your site, `mediaratio` needs Bootstrap 5 or this CSS:
 
 ### Templates
 
+Templates appear in the `customtemplate` toolbar button (part of the `full` profile). Each one needs a `title` and one of `view`, `content` or `url`:
+
 ```php
 // config/filament-tinymce.php
 'templates' => [
-    ['title' => 'Image and text', 'description' => 'Image left, text right', 'view' => 'filament-tinymce::templates.image-text'],
+    ['title' => 'Promo', 'description' => 'Image left, text right', 'view' => 'tinymce-templates.promo'],
     ['title' => 'Notice', 'content' => '<div class="alert alert-info">…</div>'],
     ['title' => 'From a URL', 'url' => '/templates/promo.html'],
 ],
 ```
 
-The bundled example views (`image-text`, `feature-cards`, `quote`) use Bootstrap 5 classes; add Bootstrap to `content_css` to preview them.
+**Your own templates need no publishing.** A template is an ordinary Blade view, so put it anywhere in your app and reference it by name. The entry above uses `resources/views/tinymce-templates/promo.blade.php`:
+
+```blade
+<div class="row">
+    <div class="col-md-6"><img src="https://placehold.co/600x400" class="img-fluid" alt=""></div>
+    <div class="col-md-6"><h3>Title</h3><p>Text</p></div>
+</div>
+```
+
+**Bundled examples.** `filament-tinymce::templates.image-text`, `.feature-cards` and `.quote` can be listed as they are. They use Bootstrap 5 classes; add Bootstrap to `content_css` to preview them. To change them, publish only the templates:
+
+```bash
+php artisan vendor:publish --tag=filament-tinymce-templates
+```
+
+They are copied to `resources/views/vendor/filament-tinymce/templates/` and replace the bundled ones under the same names.
+
+> Avoid `--tag=filament-tinymce-views` unless you really need to change the editor itself: it also copies the editor and entry views, and published copies no longer receive fixes from package updates.
 
 ## Self-hosting TinyMCE
 

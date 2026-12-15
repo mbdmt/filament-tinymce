@@ -86,6 +86,23 @@ TinymceEditor::make('content')
 
 要改用自己繼承的 SanchayaPicker，設定 `media_library.picker`。
 
+**版本需求**：如果專案已經裝了較舊的 Sanchaya，Composer 會拒絕安裝本套件，並顯示與 `dp0/filament-sanchaya` 衝突。加上 `-W` 讓 Composer 同時升級 Sanchaya：
+
+```bash
+composer require mbdmt/filament-tinymce -W
+```
+
+**安全提醒**：Sanchaya 預設接受所有檔案類型，而且存檔時沿用上傳者給的副檔名。如果磁碟跟網站同網域（例如 `public`），上傳的 `.html` 或 `.svg` 可能以你網站的身分執行程式。請在 `config/filament-sanchaya.php` 限制允許的類型：
+
+```php
+'file' => [
+    // ...
+    'accepted_file_types' => ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'application/pdf'],
+],
+```
+
+Sanchaya 會依檔案實際內容比對這份清單，但不會檢查副檔名是否相符（PNG 檔命名成 `x.html` 仍會通過）。要完整防護，請另外拒絕副檔名與類型不符的檔案，例如在 Sanchaya 檔案模型的 `creating` 事件中，用 `Symfony\Component\Mime\MimeTypes::getDefault()->getExtensions($mimeType)` 比對。
+
 ### 查看頁元件（Infolist）
 
 ```php
@@ -139,16 +156,35 @@ TinymceEditor::make('content')->sanitizeHtmlUsing(fn (string $html): string => P
 
 ### 範本
 
+範本會出現在工具列的 `customtemplate` 按鈕（`full` profile 已包含）。每個範本要有 `title`，以及 `view`、`content`、`url` 三者之一：
+
 ```php
 // config/filament-tinymce.php
 'templates' => [
-    ['title' => '圖文', 'description' => '左圖右文', 'view' => 'filament-tinymce::templates.image-text'],
+    ['title' => '活動宣傳', 'description' => '左圖右文', 'view' => 'tinymce-templates.promo'],
     ['title' => '提示', 'content' => '<div class="alert alert-info">…</div>'],
     ['title' => '外部檔案', 'url' => '/templates/promo.html'],
 ],
 ```
 
-內附的範例（`image-text`、`feature-cards`、`quote`）使用 Bootstrap 5 的 class，預覽時請在 `content_css` 加入 Bootstrap。
+**自己的範本不需要發佈任何檔案。** 範本就是一般的 Blade 畫面，放在專案的任何位置，用名稱指定即可。上例對應的檔案是 `resources/views/tinymce-templates/promo.blade.php`：
+
+```blade
+<div class="row">
+    <div class="col-md-6"><img src="https://placehold.co/600x400" class="img-fluid" alt=""></div>
+    <div class="col-md-6"><h3>標題</h3><p>內容文字</p></div>
+</div>
+```
+
+**內附範例**：`filament-tinymce::templates.image-text`、`.feature-cards`、`.quote` 可以直接列進設定。它們使用 Bootstrap 5 的 class，預覽時請在 `content_css` 加入 Bootstrap。要修改的話，只發佈範本：
+
+```bash
+php artisan vendor:publish --tag=filament-tinymce-templates
+```
+
+檔案會複製到 `resources/views/vendor/filament-tinymce/templates/`，並以相同名稱取代內附的版本。
+
+> 除非真的要修改編輯器本身，否則不要用 `--tag=filament-tinymce-views`：它會連編輯器和查看頁元件的畫面一起複製，複製出來的檔案之後不會隨套件更新取得修正。
 
 ## 自架 TinyMCE
 

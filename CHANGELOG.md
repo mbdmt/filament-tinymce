@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.1.1] - 2026-12-15
+
+### Added
+- `filament-tinymce-templates` publish tag: copies only the example templates, not the editor / entry views.
+
+### Documentation
+- Templates: your own templates are ordinary Blade views anywhere in the app; how to customise the bundled examples.
+- Sanchaya: what happens when an older version is installed (`composer require ... -W`), and a security note on restricting upload types and checking extensions.
+
 ## [0.1.0] - 2026-12-15
 
 ### Added

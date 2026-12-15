@@ -32,6 +32,11 @@ class FilamentTinymceServiceProvider extends ServiceProvider
                 __DIR__ . '/../resources/views' => resource_path('views/vendor/filament-tinymce'),
             ], 'filament-tinymce-views');
 
+            // Only the example templates, so editing them does not freeze the editor / entry views
+            $this->publishes([
+                __DIR__ . '/../resources/views/templates' => resource_path('views/vendor/filament-tinymce/templates'),
+            ], 'filament-tinymce-templates');
+
             $this->publishes([
                 __DIR__ . '/../resources/lang' => $this->app->langPath('vendor/filament-tinymce'),
             ], 'filament-tinymce-translations');
