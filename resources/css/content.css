@@ -1,0 +1,59 @@
+/*
+ * mbdmt/filament-tinymce — base content styles
+ *
+ * Loaded first inside the editor and TinymceEntry (before TinyMCE's default content CSS
+ * or your own content_css), so your styles win. Disable with `defaults.base_content_css`.
+ *
+ * Your site needs equivalent rules where the HTML is displayed (at least img max-width).
+ */
+
+body.mce-content-body {
+    margin: 1rem;
+}
+
+/* Large images and videos never overflow the content area */
+img,
+video {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Tables inserted by TinyMCE (border="1") keep visible borders even when only
+   your own CSS (e.g. Bootstrap) is loaded instead of TinyMCE's default content CSS */
+table {
+    border-collapse: collapse;
+}
+
+table:not([cellpadding]) th,
+table:not([cellpadding]) td {
+    padding: 0.4rem;
+}
+
+table[border]:not([border="0"]):not([style*="border-width"]) th,
+table[border]:not([border="0"]):not([style*="border-width"]) td {
+    border: 1px solid #ccc;
+}
+
+/* Wide tables scroll instead of widening the page */
+.mce-content-body table {
+    max-width: 100%;
+}
+
+/* Image with caption (image plugin, image_caption: true) */
+figure.image {
+    display: inline-block;
+    max-width: 100%;
+    margin: 1rem 0;
+}
+
+figure.image img {
+    display: block;
+    margin: 0 auto;
+}
+
+figure.image figcaption {
+    margin-top: 0.4rem;
+    color: #6b7280;
+    font-size: 0.875em;
+    text-align: center;
+}

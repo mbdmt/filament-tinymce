@@ -1,0 +1,57 @@
+/* mbdmt/filament-tinymce — self-contained styles (no Tailwind build needed) */
+
+.fi-fo-tinymce-editor {
+    width: 100%;
+}
+
+.fi-fo-tinymce-editor [data-filament-tinymce-hidden] {
+    display: none !important;
+}
+
+.fi-in-tinymce-entry {
+    overflow: hidden;
+    border: 1px solid rgb(229 231 235);
+    border-radius: 0.5rem;
+}
+
+.dark .fi-in-tinymce-entry {
+    border-color: rgb(255 255 255 / 0.1);
+}
+
+.fi-in-tinymce-entry iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: #fff;
+}
+
+.fi-in-tinymce-entry-empty {
+    font-size: 0.875rem;
+    color: rgb(156 163 175);
+}
+
+/* Editor frame follows the panel's primary color when focused */
+.fi-fo-tinymce-editor .tox.tox-tinymce:focus-within {
+    border-color: var(--primary-500);
+    box-shadow: 0 0 0 1px var(--primary-500);
+}
+
+/*
+ * The media library modal is opened from TinyMCE's image dialog, which sits at
+ * z-index ~1300. Lift this one modal (overlay + window, and the Sanchaya picker
+ * opened inside it) above TinyMCE. Other Filament modals are not affected.
+ */
+.fi-modal:has(.fi-tinymce-media-library) > .fi-modal-close-overlay,
+.fi-modal:has(.fi-tinymce-media-library) > .fi-modal-window-ctn {
+    z-index: 1400;
+}
+
+/*
+ * While the media library is open, TinyMCE's dialogs go under Filament modals
+ * (z-index 40-50). Works even when the media library modal is nested in another
+ * stacking context, e.g. the edit modal of a relation manager. The class is added
+ * and removed by the editor's Alpine component.
+ */
+body.fi-tinymce-media-library-open .tox-tinymce-aux {
+    z-index: 30 !important;
+}

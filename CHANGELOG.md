@@ -1,0 +1,16 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+## [Unreleased]
+
+### Added
+- `TinymceEditor` form field for TinyMCE 8 (loaded from jsDelivr or a self-hosted URL).
+- Image uploads through Filament file attachments (Livewire temporary uploads).
+- Optional `dp0/filament-sanchaya` media library picker in the image / media dialogs.
+- `TinymceEntry` infolist entry rendering HTML in a sandboxed iframe; by default the HTML is cleaned for display so embedded players (YouTube / Vimeo, `entry.embed_hosts`) work while the content cannot run scripts.
+- Toolbar profiles: `minimal`, `simple`, `default`, `full` (quickbars insert toolbar off by default).
+- Base content CSS loaded inside the editor and entry: images never overflow, tables keep borders, captions styled (`defaults.base_content_css`).
+- Bundled TinyMCE plugins: `mediaratio`, `newline`, `custom_iframe`, `customtemplate` (`custom_iframe` responsive sizes use the `.ratio` wrapper; `mediaratio` clears inline sizing when applying a ratio).
+- Optional server-side HTML sanitizing (`sanitizeHtml()`, `sanitizeHtmlUsing()`).
+- English and Traditional Chinese translations.

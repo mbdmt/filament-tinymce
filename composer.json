@@ -1,0 +1,59 @@
+{
+    "name": "mbdmt/filament-tinymce",
+    "description": "TinyMCE 8 rich text editor field and infolist entry for Filament, with Filament-native image uploads and optional Sanchaya media library integration.",
+    "keywords": [
+        "filament",
+        "filament-plugin",
+        "laravel",
+        "livewire",
+        "tinymce",
+        "tinymce8",
+        "wysiwyg",
+        "rich-text-editor"
+    ],
+    "homepage": "https://github.com/mbdmt/filament-tinymce",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "mbdmt",
+            "homepage": "https://github.com/mbdmt"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "filament/filament": "^5.0",
+        "symfony/html-sanitizer": "^7.4.24|^8.1.12"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0",
+        "phpunit/phpunit": "^11.5"
+    },
+    "suggest": {
+        "dp0/filament-sanchaya": "Pick images from the Sanchaya media library inside the editor."
+    },
+    "autoload": {
+        "psr-4": {
+            "Mbdmt\\FilamentTinymce\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Mbdmt\\FilamentTinymce\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Mbdmt\\FilamentTinymce\\FilamentTinymceServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
