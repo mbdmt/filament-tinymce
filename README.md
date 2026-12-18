@@ -9,10 +9,10 @@ A **TinyMCE 8** rich text editor field and infolist entry for **Filament 5**.
 - Extra TinyMCE plugins: responsive video ratio, new line between blocks, quick iframe, HTML templates
 - Optional server-side HTML sanitizing
 
-[繁體中文說明](README.zh-TW.md)
+[繁體中文說明](https://github.com/mbdmt/filament-tinymce/blob/main/README.zh-TW.md)
 
 > TinyMCE is not bundled. By default it is loaded from jsDelivr; you can self-host it.
-> TinyMCE is GPL-2.0-or-later or commercial — see [Licensing](#licensing).
+> TinyMCE is GPL-2.0-or-later or commercial — see [Licensing](https://github.com/mbdmt/filament-tinymce#licensing).
 
 ## Installation
 
@@ -222,4 +222,4 @@ composer test
 
 This package is MIT licensed. It does not include TinyMCE. TinyMCE is licensed by Tiny Technologies, Inc. under GPL-2.0-or-later or a commercial license; the default `license_key` is `'gpl'` — make sure your use complies. TinyMCE is a trademark of Tiny Technologies, Inc.; this package is not affiliated with or endorsed by Tiny Technologies.
 
-Credits and third-party notices: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The profile idea was inspired by [amidesfahani/filament-tinyeditor](https://github.com/amidesfahani/filament-tinyeditor).
+Credits and third-party notices: [THIRD-PARTY-NOTICES.md](https://github.com/mbdmt/filament-tinymce/blob/main/THIRD-PARTY-NOTICES.md). The profile idea was inspired by [amidesfahani/filament-tinyeditor](https://github.com/amidesfahani/filament-tinyeditor).

@@ -9,10 +9,10 @@
 - 額外的 TinyMCE 外掛：響應式影片比例、區塊間插入新行、快速插入 iframe、HTML 範本
 - 選用：儲存時在伺服器端過濾 HTML
 
-[English](README.md)
+[English](https://github.com/mbdmt/filament-tinymce/blob/main/README.md)
 
 > 套件不包含 TinyMCE，預設從 jsDelivr CDN 載入，也可以改成自架。
-> TinyMCE 的授權是 GPL-2.0-or-later 或商業授權，請見[授權](#授權)。
+> TinyMCE 的授權是 GPL-2.0-or-later 或商業授權，請見[授權](https://github.com/mbdmt/filament-tinymce/blob/main/README.zh-TW.md#授權)。
 
 ## 安裝
 
@@ -222,4 +222,4 @@ composer test
 
 本套件採用 MIT 授權，不包含 TinyMCE。TinyMCE 由 Tiny Technologies, Inc. 以 GPL-2.0-or-later 或商業授權提供，預設 `license_key` 為 `'gpl'`，請確認你的使用方式符合授權。TinyMCE 是 Tiny Technologies, Inc. 的商標，本套件與 Tiny Technologies 無關，也未獲其背書。
 
-第三方聲明與致謝：[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。profile 的設計參考自 [amidesfahani/filament-tinyeditor](https://github.com/amidesfahani/filament-tinyeditor)。
+第三方聲明與致謝：[THIRD-PARTY-NOTICES.md](https://github.com/mbdmt/filament-tinymce/blob/main/THIRD-PARTY-NOTICES.md)。profile 的設計參考自 [amidesfahani/filament-tinyeditor](https://github.com/amidesfahani/filament-tinyeditor)。
