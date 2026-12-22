@@ -7,9 +7,13 @@ updates:
     groups:
       github-actions:
         patterns: ["*"]
+    cooldown:
+      default-days: 7
 
   - package-ecosystem: composer
     directory: /
     schedule:
       interval: weekly
     versioning-strategy: increase-if-necessary
+    cooldown:
+      default-days: 7
